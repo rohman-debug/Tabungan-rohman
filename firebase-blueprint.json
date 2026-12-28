@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "SavingsTransaction": {
+      "title": "SavingsTransaction",
+      "description": "Satu catatan transaksi tabungan Rohman (pemasukan atau pengeluaran) pada kategori tertentu. Saldo kategori LUAR_ATM dihitung dan ditampilkan terpisah sendiri dari tiga kategori lainnya.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID pemilik catatan tabungan."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["MBAH_KASMINI", "ROHMAN", "DALAM_ATM", "LUAR_ATM"],
+          "description": "Kategori tabungan: MBAH_KASMINI (Uang Mbah Kasmini), ROHMAN (Uang Rohman), DALAM_ATM (Uang Dalam ATM), dan LUAR_ATM (Uang Di Luar ATM - saldo terpisah sendiri)."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["IN", "OUT"],
+          "description": "Jenis mutasi: IN untuk setoran/masuk, OUT untuk penarikan/keluar."
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Nominal transaksi dalam Rupiah penuh (bilangan bulat positif)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Catatan atau keterangan singkat transaksi (maksimal 200 karakter)."
+        },
+        "transactionDateMillis": {
+          "type": "integer",
+          "description": "Waktu tanggal transaksi pilihan pengguna dalam epoch milidetik."
+        },
+        "transferGroupId": {
+          "type": "string",
+          "description": "Opsional. ID pengelompokan jika transaksi berasal dari fitur pindah saldo antar kategori."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen. Klien wajib mengirim FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir dokumen. Klien wajib mengirim FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "category",
+        "type",
+        "amount",
+        "note",
+        "transactionDateMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": {
+        "$ref": "#/entities/SavingsTransaction"
+      },
+      "description": "Catatan transaksi tabungan pribadi milik pengguna yang terisolasi berdasarkan userId."
+    }
+  }
+}

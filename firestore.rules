@@ -1,0 +1,111 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string &&
+             id.size() >= 1 &&
+             id.size() <= 128 &&
+             id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTransaction(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.category is string &&
+             data.category in ['MBAH_KASMINI', 'ROHMAN', 'DALAM_ATM', 'LUAR_ATM'] &&
+             data.type is string &&
+             data.type in ['IN', 'OUT'] &&
+             data.amount is int &&
+             data.amount > 0 &&
+             data.amount <= 100000000000 &&
+             data.note is string &&
+             data.note.size() <= 200 &&
+             data.transactionDateMillis is int &&
+             data.transactionDateMillis >= 946684800000 &&
+             data.transactionDateMillis <= 4102444800000 &&
+             (!('transferGroupId' in data) || (data.transferGroupId is string && isValidId(data.transferGroupId)));
+    }
+
+    match /users/{userId}/transactions/{transactionId} {
+      allow get: if isSignedIn() &&
+                    isOwner(userId) &&
+                    isValidId(transactionId);
+
+      // User-scoped subcollection: ownership enforced purely via path wildcard {userId}
+      allow list: if isSignedIn() && isOwner(userId);
+
+      allow create: if isSignedIn() &&
+                       isOwner(userId) &&
+                       isValidId(transactionId) &&
+                       incoming().keys().hasAll([
+                         'userId',
+                         'category',
+                         'type',
+                         'amount',
+                         'note',
+                         'transactionDateMillis',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId',
+                         'category',
+                         'type',
+                         'amount',
+                         'note',
+                         'transactionDateMillis',
+                         'transferGroupId',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidTransaction(incoming(), userId);
+
+      allow update: if isSignedIn() &&
+                       isOwner(userId) &&
+                       isValidId(transactionId) &&
+                       isValidTransaction(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'category',
+                         'type',
+                         'amount',
+                         'note',
+                         'transactionDateMillis',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() &&
+                       isOwner(userId) &&
+                       isValidId(transactionId);
+    }
+  }
+}

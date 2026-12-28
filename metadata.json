@@ -1,0 +1,6 @@
+{
+  "name": "Tabungan Rohman",
+  "description": "Aplikasi catatan tabungan Rohman dengan teks berjalan permanen, kategori Uang Mbah Kasmini, Uang Rohman, Uang Dalam ATM, dan saldo terpisah Uang Di Luar ATM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

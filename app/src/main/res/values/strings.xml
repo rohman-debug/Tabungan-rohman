@@ -1,0 +1,84 @@
+<resources>
+    <string name="app_name">Tabungan Rohman</string>
+    <string name="running_banner_text">CATATAN TABUNGAN ROHMAN</string>
+
+    <string name="nav_summary">Ringkasan</string>
+    <string name="nav_categories">Kategori</string>
+    <string name="nav_history">Riwayat</string>
+
+    <string name="cat_mbah_kasmini">UANG MBAH KASMINI</string>
+    <string name="cat_rohman">UANG ROHMAN</string>
+    <string name="cat_dalam_atm">UANG DALAM ATM</string>
+    <string name="cat_luar_atm">UANG DI LUAR ATM</string>
+
+    <string name="auth_title">Simpan &amp; Pisahkan Catatan Tabungan</string>
+    <string name="auth_subtitle">Semua catatan Uang Mbah Kasmini, Uang Rohman, Uang Dalam ATM, dan saldo terpisah Uang Di Luar ATM tersimpan aman di akun Google Anda.</string>
+    <string name="auth_sign_in_google">Masuk dengan Google</string>
+    <string name="auth_chip_cloud">Tersimpan di Cloud</string>
+    <string name="auth_chip_separated">Saldo Di Luar ATM Terpisah</string>
+    <string name="auth_chip_categories">4 Kategori Lengkap</string>
+
+    <string name="dashboard_greeting">Buku Tabungan Aktif</string>
+    <string name="grouped_balance_title">Saldo Tabungan Utama</string>
+    <string name="grouped_balance_subtitle">Uang Mbah Kasmini + Uang Rohman + Uang Dalam ATM</string>
+    <string name="grouped_balance_badge">TIDAK TERMASUK UANG DI LUAR ATM</string>
+    <string name="separate_divider_label">SALDO DIPISAH SENDIRI</string>
+    <string name="separate_card_badge">TERPISAH SENDIRI • TUNAI</string>
+    <string name="separate_card_note">Saldo ini dihitung terpisah dan tidak digabungkan ke Saldo Tabungan Utama.</string>
+    <string name="combined_info_prefix">Info gabungan keseluruhan (hanya referensi):</string>
+
+    <string name="action_deposit">Masuk</string>
+    <string name="action_withdraw">Keluar</string>
+    <string name="action_transfer">Pindah</string>
+    <string name="action_add_record">Catat</string>
+    <string name="action_add_cash">Catat Tunai</string>
+    <string name="action_see_all">Lihat Semua</string>
+
+    <string name="section_recent_transactions">Catatan Terbaru</string>
+    <string name="section_grouped_categories">Kategori Saldo Gabungan (3)</string>
+    <string name="section_separate_category">Kategori Saldo Terpisah Sendiri (1)</string>
+
+    <string name="empty_transactions_title">Belum ada catatan tabungan</string>
+    <string name="empty_transactions_desc">Ketuk tombol Catat untuk menambahkan setoran atau penarikan pertama.</string>
+    <string name="empty_filtered_title">Tidak ada catatan yang cocok</string>
+    <string name="empty_filtered_desc">Coba ubah filter kategori, jenis mutasi, atau kata kunci pencarian.</string>
+
+    <string name="search_placeholder">Cari catatan atau keterangan…</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_in">Masuk</string>
+    <string name="filter_out">Keluar</string>
+
+    <string name="sheet_title_add">Catat Tabungan</string>
+    <string name="sheet_title_edit">Ubah Catatan</string>
+    <string name="sheet_mode_in">Setoran Masuk</string>
+    <string name="sheet_mode_out">Penarikan Keluar</string>
+    <string name="sheet_mode_transfer">Pindah Saldo</string>
+    <string name="label_category">Pilih Kategori</string>
+    <string name="label_from_category">Dari Kategori</string>
+    <string name="label_to_category">Ke Kategori</string>
+    <string name="label_amount">Nominal (Rp)</string>
+    <string name="label_note">Catatan / Keterangan (opsional)</string>
+    <string name="label_date">Tanggal Transaksi</string>
+    <string name="btn_save">Simpan Catatan</string>
+    <string name="btn_save_changes">Simpan Perubahan</string>
+    <string name="btn_transfer_save">Simpan Pemindahan</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_delete">Hapus</string>
+    <string name="btn_edit">Ubah</string>
+    <string name="btn_retry">Coba Lagi</string>
+    <string name="btn_sign_out">Keluar Akun</string>
+    <string name="btn_close">Tutup</string>
+
+    <string name="delete_dialog_title">Hapus catatan ini?</string>
+    <string name="delete_dialog_body">Catatan yang sudah dihapus tidak dapat dikembalikan dan saldo akan langsung dihitung ulang.</string>
+    <string name="account_dialog_title">Akun Tersinkronisasi</string>
+    <string name="account_sync_active">Cloud Firestore Aktif</string>
+
+    <string name="cd_running_banner">Teks berjalan permanen Catatan Tabungan Rohman</string>
+    <string name="cd_account_button">Buka informasi akun dan keluar</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_clear_search">Hapus pencarian</string>
+    <string name="cd_hero_illustration">Ilustrasi buku tabungan, kartu ATM, dan kantong uang tunai terpisah</string>
+    <string name="cd_user_avatar">Foto profil akun</string>
+    <string name="cd_pick_date">Pilih tanggal transaksi</string>
+</resources>
